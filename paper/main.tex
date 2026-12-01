@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Equal belief-propagation images without universal fields}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}Product and unrestricted belief-propagation images can agree even when no fixed universal fields exist. We prove this for proper coloring at q=d+1 and for strictly positive three-state antiferromagnetic Potts interactions at degree two. The positive example uses a product-parameter loop tracing the boundary of a hexagon.\end{abstract}
+\maketitle
+\section{Question and answer}
+Let \(A\) be a nonnegative \(q\times q\) interaction matrix. For an admissible probability law \(\mu\) on \([q]^d\), set
+\[
+ G_c(\mu)=\mathbb E_{\tau\sim\mu}\prod_{i=1}^d A_{c,\tau_i},
+ \qquad F_A(\mu)=G(\mu)/\sum_c G_c(\mu).
+\]
+Admissibility means that the denominator is nonzero. Write \(\mathcal F_{A,d}\) for the image of all admissible probability laws and \(\mathcal F^{\rm prod}_{A,d}\) for the image of admissible product laws. For each \(i\), a field consists of nonnegative weights \(\lambda_{i,j,c}\) and tilts the mass at \(\tau\) by \(\prod_j\lambda_{i,j,\tau_j}\). The \(i\)-th marginal of the \(i\)-th normalized tilt is used in a product law. A universal family of fields must give well-defined tilts for every admissible \(\mu\) and preserve \(F_A(\mu)\) when replacing \(\mu\) by that product.
+
+Question 3 in Section 4 of Liu, Mani and Pernice \cite{source}, also Question 3.9.17 of Mani's thesis \cite{thesis}, asks whether equality of these images implies the existence of universal fields. We give two families with a negative answer.
+
+\begin{theorem}
+Equality \(\mathcal F^{\rm prod}_{A,d}=\mathcal F_{A,d}\) holds without universal fields in each of the following models.
+\begin{enumerate}
+\item Proper coloring with \(d\ge2,\ q=d+1\).
+\item The antiferromagnetic Potts model with \(q=3,\ d=2\) and diagonal weight \(0<\beta<1\), all other weights being \(1\).
+\end{enumerate}
+\end{theorem}
+
+\section{Proper coloring}
+Here \(G_c(\mu)\) is the probability that \(\tau\) omits \(c\). Every word omits a color, so every law is admissible. For a point \(x\) in the probability simplex, choose independent coordinates with coordinate \(i\) equal to \(i\) with probability \(a_i\) and \(q\) otherwise, for \(1\le i<q\). Then \(G_i=1-a_i\) for \(i<q\) and \(G_q=\prod_{i<q}a_i\). For \(x=e_q\), choose every \(a_i=1\). Otherwise put \(T=1/\max_{i<q}x_i\). The continuous function
+\[
+ h(t)=\prod_{i<q}(1-tx_i)-t x_q
+\]
+has \(h(0)=1\) and \(h(T)=-Tx_q\le0\). At a zero \(t\in(0,T]\), set \(a_i=1-tx_i\). This gives \(G=tx\), so the product image is the entire simplex.
+
+The tilted law of each point mass must be defined, so every word gets a strictly positive multiplier under each proposed tilt. Tilt therefore preserves support. Let \(\mu\) put equal mass on \((1,2,3,\ldots,d)\) and \((2,1,3,\ldots,d)\). It has \(F_A(\mu)=e_q\). The first two product marginals both charge both \(1\) and \(2\). Later marginals remain deterministic. The new product has positive probability to omit color \(1\), for example when its first two coordinates both equal \(2\). Thus its first output coordinate is positive, a contradiction.
+
+\section{Strictly positive interactions}
+Let \(S_i\) be the normalized output at \((i,i)\), with unnormalized value \(\beta^2\) at coordinate \(i\) and \(1\) elsewhere. Let \(D_i\) be the normalized output at the word using the two distinct colors other than \(i\), with value \(1\) at coordinate \(i\) and \(\beta\) elsewhere before normalization. The unrestricted image is the convex hull \(H\) of these six points. In fact, weighting each word's normalized image by its input probability times its normalization denominator gives a convex combination after a common rescaling. Each denominator is positive, so every convex combination arises this way.
+
+The functional with coefficients \((1,\beta,-\beta(1+\beta))\) vanishes at \(S_1,D_3\). At the unnormalized vectors of \(S_2,S_3,D_1,D_2\), its values are respectively
+\[
+ (1-\beta)(1-\beta^2),\quad (1+\beta)(1-\beta^3),\quad
+ 1-\beta^3,\quad \beta(1-\beta)(2+\beta).
+\]
+All are positive. Permuting the colors gives the other five supporting edges. The six points are distinct for \(0<\beta<1\) and their boundary order is \(S_1,D_3,S_2,D_1,S_3,D_2\). In particular the hull is two-dimensional.
+
+Linearly vary one marginal at a time to join the deterministic product parameter sequence
+\[
+ (1,1),(1,2),(2,2),(2,3),(3,3),(3,1),(1,1).
+\]
+The unnormalized map is affine on each of these segments, and normalization runs through the associated boundary edge, up to a monotone change of parameter. The image traverses the boundary once. The domain of product parameters \(\Delta_2\times\Delta_2\) is convex and the map is continuous there, since all entries of \(A\) are positive. If an interior point of \(H\) were missing from the image, the boundary loop would contract in the plane minus that point, contrary to its winding number of absolute value one. Thus the whole unrestricted image \(H\) is attained by products.
+
+Use the two-word law supported on \((1,2),(2,1)\), with \(G=(\beta,\beta,1)\). Let \(x,y\in(0,1)\) be the two tilted marginals' probabilities of color \(1\), and put \(s=1-\beta>0\). The new product outputs before normalization are
+\[
+ \big((1-sx)(1-sy),\ (\beta+sx)(\beta+sy),\ 1\big).
+\]
+The third coordinate fixes the scale. Equal first and second coordinates force
+\((1-\beta^2)(1-x-y)=0\), so \(x+y=1\). The first coordinate then equals
+\(\beta+s^2xy>\beta\), a contradiction.
+
+\paragraph{Scope and prior work.}
+Proposition 1.2 of \cite{source} supplies fields for the two-spin setting. Its Theorem 1.3 gives counterexamples where the two images differ, and its Theorem 1.4 proves attainability for certain inputs under \(d\ge2q\) and lower-tail conditions. Its Lemma A.1 relates equality to convexity. Here both images agree, including for a strictly positive interaction. The latter argument also gives convexity for the \(q=3,d=2\) case of their Question 4. At \(\beta=0\) use proper coloring, and at \(\beta=1\) all outputs coincide.
+
+\section*{Verification and disclosure}
+The mathematical argument and prior work were reviewed internally with AI assistance.
+The accompanying Lean source verifies the integer denominator-cleared residual identity and strict inequality used in the two-word field obstruction.
+The finite replay is diagnostic. This manuscript has not undergone peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

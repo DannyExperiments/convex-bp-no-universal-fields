@@ -1,0 +1,3 @@
+# Mathematical review
+
+Every pure word is admissible in the two constructions, so every fixed field tilt must act through a positive multiplier on its support. The proper-coloring simplex root argument includes all faces and vertices. In the positive model the six distinct points give six supporting edges and form the hull in the indicated order. Along a one-marginal segment normalization changes only the speed of traversal. Contractibility of the product domain forces the winding obstruction. The target third coordinate is one before normalization for both the two-word law and any product of its tilted marginals. Equality forces x+y=1 and hence a strictly positive β-residual. The packet replay tests rational instances and supplies no topological or universal theorem.

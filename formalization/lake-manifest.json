@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "convex_bp_no_universal_fields",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

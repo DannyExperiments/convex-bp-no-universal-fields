@@ -1,0 +1,2 @@
+'ConvexBP.oppositeColorResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexBP.positiveResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
